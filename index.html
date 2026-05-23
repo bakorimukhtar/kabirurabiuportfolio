@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabiru Rabiu — Group Executive Director, BUA Group</title>
+<meta name="description" content="Kabiru Rabiu — Visionary executive, African industrial leader, technology innovator, and strategic investor. Group Executive Director, BUA Group.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   RESET & ROOT VARIABLES
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black:   #070707;
+  --charcoal: #111111;
+  --gold:    #C8A96B;
+  --gold-light: #E0C98A;
+  --gold-dark: #9A7D4A;
+  --smoke:   #F5F5F5;
+  --emerald: #0E5E55;
+  --emerald-light: #14897D;
+  --grey:    #888888;
+  --border:  rgba(200,169,107,0.15);
+
+  --font-display: 'Montserrat', sans-serif;
+  --font-serif:   'Cormorant Garamond', serif;
+  --font-body:    'Inter', sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--smoke);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (max-width: 1024px) {
+  body { cursor: auto; }
+}
+
+::selection { background: var(--gold); color: var(--black); }
+
+/* ============================================================
+   CUSTOM CURSOR (desktop only)
+   ============================================================ */
+#cursor, #cursor-ring {
+  display: none;
+}
+@media (min-width: 1025px) {
+  #cursor {
+    display: block;
+    position: fixed; top: 0; left: 0;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), background 0.3s;
+    mix-blend-mode: difference;
+  }
+  #cursor-ring {
+    display: block;
+    position: fixed; top: 0; left: 0;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(200,169,107,0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s var(--ease-out), width 0.4s var(--ease-out), height 0.4s var(--ease-out), opacity 0.3s;
+  }
+  body:hover #cursor-ring { opacity: 1; }
+  .cursor-expand #cursor { width: 60px; height: 60px; background: rgba(200,169,107,0.2); }
+  .cursor-expand #cursor-ring { width: 70px; height: 70px; opacity: 0; }
+}
+
+/* ============================================================
+   GRAIN OVERLAY
+   ============================================================ */
+#grain {
+  position: fixed; inset: -200%;
+  width: 400%; height: 400%;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9997;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  animation: grain 0.5s steps(1) infinite;
+}
+@keyframes grain {
+  0%,100%{transform:translate(0,0)}10%{transform:translate(-2%,-3%)}20%{transform:translate(3%,2%)}30%{transform:translate(-1%,4%)}40%{transform:translate(4%,-1%)}50%{transform:translate(-3%,1%)}60%{transform:translate(2%,-4%)}70%{transform:translate(-4%,3%)}80%{transform:translate(1%,-2%)}90%{transform:translate(3%,4%)}
+}
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--black);
+  z-index: 9990;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.loader-line-wrap {
+  width: 100%; position: absolute; top: 50%;
+  transform: translateY(-50%);
+}
+.loader-line {
+  height: 1px;
+  background: var(--gold);
+  width: 0;
+  margin: 0 auto;
+  animation: lineGrow 1.2s var(--ease-out) 0.3s forwards;
+}
+@keyframes lineGrow { to { width: 100%; } }
+
+.loader-text {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 3vw, 32px);
+  font-weight: 300;
+  color: var(--smoke);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 1.3s forwards;
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 0 20px;
+}
+.loader-sub {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  text-transform: uppercase;
+  opacity: 0;
+  margin-top: 16px;
+  animation: fadeUp 0.8s var(--ease-out) 1.7s forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+#loader.hide {
+  animation: loaderOut 0.8s var(--ease-inout) forwards;
+}
+@keyframes loaderOut {
+  to { opacity: 0; pointer-events: none; }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 28px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.5s, padding 0.5s, backdrop-filter 0.5s;
+}
+nav.scrolled {
+  background: rgba(7,7,7,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 18px 60px;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-decoration: none;
+  text-transform: uppercase;
+  position: relative; z-index: 1001;
+}
+.nav-logo span { color: var(--smoke); }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--grey);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s var(--ease-out);
+}
+.nav-links a:hover { color: var(--smoke); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-size: 11px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  padding: 10px 24px;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.3s;
+  font-weight: 600;
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ============================================================
+   HAMBURGER MENU
+   ============================================================ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 44px; height: 44px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--border);
+  position: relative; z-index: 1001;
+  transition: border-color 0.3s;
+  flex-shrink: 0;
+}
+.hamburger:hover { border-color: var(--gold); }
+.hamburger span {
+  display: block;
+  width: 22px; height: 1.5px;
+  background: var(--gold);
+  transition: transform 0.4s var(--ease-out), opacity 0.3s, width 0.3s var(--ease-out);
+  transform-origin: center;
+}
+.hamburger span:nth-child(1) { margin-bottom: 5px; }
+.hamburger span:nth-child(2) { width: 14px; align-self: flex-start; margin-left: 11px; margin-bottom: 5px; }
+.hamburger span:nth-child(3) { width: 22px; }
+
+/* Open state */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+  width: 22px;
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* Mobile drawer */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--black);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-out);
+  overflow: hidden;
+}
+.mobile-menu::before {
+  content: 'BUA';
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 60vw;
+  color: rgba(200,169,107,0.03);
+  letter-spacing: -0.05em;
+  user-select: none;
+  pointer-events: none;
+}
+.mobile-menu.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.mobile-menu-links {
+  list-style: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mobile-menu-links li {
+  overflow: hidden;
+}
+.mobile-menu-links a {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 10vw, 56px);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: rgba(245,245,245,0.15);
+  text-decoration: none;
+  display: block;
+  padding: 4px 0;
+  transition: color 0.3s var(--ease-out);
+  transform: translateY(60px);
+  transition: transform 0.6s var(--ease-out), color 0.3s;
+}
+.mobile-menu.open .mobile-menu-links a {
+  transform: translateY(0);
+}
+.mobile-menu-links li:nth-child(1) a { transition-delay: 0.05s; }
+.mobile-menu-links li:nth-child(2) a { transition-delay: 0.10s; }
+.mobile-menu-links li:nth-child(3) a { transition-delay: 0.15s; }
+.mobile-menu-links li:nth-child(4) a { transition-delay: 0.20s; }
+.mobile-menu-links li:nth-child(5) a { transition-delay: 0.25s; }
+.mobile-menu-links li:nth-child(6) a { transition-delay: 0.30s; }
+
+.mobile-menu-links a:hover,
+.mobile-menu-links a.active-link { color: var(--gold); }
+
+.mobile-menu-footer {
+  position: absolute;
+  bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s 0.4s var(--ease-out), transform 0.5s 0.4s var(--ease-out);
+}
+.mobile-menu.open .mobile-menu-footer {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mobile-menu-footer span {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.mobile-menu-footer .m-divider {
+  width: 1px; height: 16px;
+  background: var(--border);
+}
+
+.mobile-cta {
+  margin-top: 32px;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  padding: 14px 36px;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s 0.35s var(--ease-out), transform 0.5s 0.35s var(--ease-out);
+}
+.mobile-menu.open .mobile-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   SECTION UTILITIES
+   ============================================================ */
+section { position: relative; overflow: hidden; }
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 30px; height: 1px;
+  background: var(--gold);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  height: 100vh; min-height: 700px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: var(--black);
+  padding: 0 60px;
+  position: relative;
+}
+
+.hero-bg-text {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(80px, 14vw, 200px);
+  color: rgba(200,169,107,0.04);
+  letter-spacing: -0.05em;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 2.4s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--smoke);
+  text-transform: uppercase;
+  overflow: hidden;
+}
+.hero-name-line {
+  display: block;
+  transform: translateY(110%);
+  animation: slideUp 0.9s var(--ease-out) forwards;
+}
+.hero-name-line:nth-child(1) { animation-delay: 2.5s; }
+.hero-name-line:nth-child(2) { animation-delay: 2.65s; }
+.hero-name-line span { color: var(--gold); }
+
+@keyframes slideUp { to { transform: translateY(0); } }
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--grey);
+  margin: 24px 0 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 3.1s forwards;
+}
+
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 3.3s forwards;
+}
+.hero-tag {
+  font-size: 10px; letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  color: var(--grey);
+  transition: border-color 0.3s, color 0.3s;
+}
+.hero-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-scroll {
+  position: absolute; bottom: 48px; left: 60px;
+  display: flex; align-items: center; gap: 16px;
+  font-size: 10px; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--grey);
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 3.6s forwards;
+}
+.hero-scroll-line {
+  width: 40px; height: 1px;
+  background: var(--grey);
+  position: relative; overflow: hidden;
+}
+.hero-scroll-line::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--gold);
+  animation: scrollLine 2s var(--ease-inout) 3.6s infinite;
+}
+@keyframes scrollLine {
+  0% { left: -100%; }
+  50% { left: 0%; }
+  100% { left: 100%; }
+}
+
+/* Hero image */
+.hero-image-wrap {
+  position: relative; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-image-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--charcoal) 0%, var(--black) 100%);
+}
+
+.hero-portrait {
+  position: relative; z-index: 2;
+  width: clamp(280px, 35vw, 500px);
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  opacity: 0;
+  animation: portraitReveal 1.2s var(--ease-out) 2.8s forwards;
+}
+@keyframes portraitReveal {
+  from { opacity: 0; transform: scale(1.05); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.hero-portrait img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(20%) contrast(1.05);
+  transition: filter 0.5s, transform 8s;
+}
+.hero-portrait:hover img { filter: grayscale(0%) contrast(1.1); }
+
+.hero-portrait::before {
+  content: '';
+  position: absolute; inset: -1px;
+  border: 1px solid var(--gold);
+  z-index: 3;
+  opacity: 0.4;
+}
+.hero-portrait::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(7,7,7,0.9), transparent);
+  z-index: 4;
+}
+
+.hero-portrait-label {
+  position: absolute; bottom: 24px; left: 24px; z-index: 5;
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--gold);
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 3.4s forwards;
+}
+
+/* Gold particles */
+.particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleFloat var(--dur) var(--delay) infinite ease-in-out;
+}
+@keyframes particleFloat {
+  0%,100% { opacity: 0; transform: translateY(0) scale(1); }
+  10%      { opacity: var(--op); }
+  90%      { opacity: var(--op); }
+  50%      { transform: translateY(-60px) scale(0.8); }
+}
+
+/* ============================================================
+   SECTION 2 — BIOGRAPHY TIMELINE
+   ============================================================ */
+#biography {
+  background: var(--black);
+  padding: 140px 60px;
+}
+.bio-inner { max-width: 1200px; margin: 0 auto; }
+.bio-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+  margin-top: 80px;
+}
+.bio-text h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(36px, 4vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--smoke);
+  margin-bottom: 32px;
+}
+.bio-text h2 em {
+  font-style: italic;
+  font-family: var(--font-serif);
+  color: var(--gold);
+  font-weight: 300;
+}
+.bio-text p {
+  font-size: 15px; line-height: 1.9;
+  color: rgba(245,245,245,0.65);
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.bio-timeline { padding-left: 24px; }
+.timeline-item {
+  position: relative;
+  padding: 0 0 48px 32px;
+  border-left: 1px solid var(--border);
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: -5px; top: 6px;
+  width: 9px; height: 9px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.timeline-year {
+  font-size: 10px; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 8px;
+}
+.timeline-role {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 16px;
+  color: var(--smoke); margin-bottom: 6px;
+}
+.timeline-place {
+  font-size: 13px; color: var(--grey); margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+.timeline-desc {
+  font-size: 13px; color: rgba(245,245,245,0.5);
+  line-height: 1.7; font-weight: 300;
+}
+
+/* ============================================================
+   SECTION 3 — IMPACT NUMBERS
+   ============================================================ */
+#impact {
+  background: var(--charcoal);
+  padding: 120px 60px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.impact-inner { max-width: 1200px; margin: 0 auto; }
+.impact-header { text-align: center; margin-bottom: 80px; }
+.impact-header h2 {
+  font-family: var(--font-display);
+  font-weight: 900; font-size: clamp(36px, 5vw, 72px);
+  letter-spacing: -0.03em; color: var(--smoke);
+  line-height: 1;
+}
+.impact-header h2 span { color: var(--gold); }
+.impact-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border);
+}
+.impact-item {
+  background: var(--charcoal);
+  padding: 48px 40px;
+  position: relative; overflow: hidden;
+}
+.impact-item::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+.impact-item:hover::before { transform: scaleX(1); }
+.impact-number {
+  font-family: var(--font-display);
+  font-weight: 900; font-size: clamp(40px, 4vw, 64px);
+  color: var(--gold); line-height: 1;
+  margin-bottom: 8px; letter-spacing: -0.04em;
+}
+.impact-suffix {
+  font-size: 28px; color: var(--gold-dark);
+}
+.impact-label {
+  font-size: 11px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--grey);
+  margin-bottom: 12px;
+}
+.impact-desc {
+  font-size: 13px; color: rgba(245,245,245,0.4);
+  line-height: 1.6; font-weight: 300;
+}
+
+/* ============================================================
+   SECTION 4 — BUA INDUSTRIES (Icon-based cards)
+   ============================================================ */
+#industries {
+  background: var(--black);
+  padding: 140px 60px;
+}
+.industries-inner { max-width: 1200px; margin: 0 auto; }
+.industries-header { margin-bottom: 80px; }
+.industries-header h2 {
+  font-family: var(--font-display);
+  font-weight: 900; font-size: clamp(36px, 5vw, 80px);
+  letter-spacing: -0.03em; color: var(--smoke);
+  line-height: 1.0;
+}
+.industries-header h2 .accent { color: var(--gold); }
+
+.industry-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+/* First card spans 2 rows on desktop */
+.industry-card { position: relative; overflow: hidden; }
+.industry-card:first-child { grid-row: span 2; }
+
+.industry-card-inner {
+  position: relative;
+  height: 100%;
+  min-height: 260px;
+  background: var(--charcoal);
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+  transition: background 0.4s var(--ease-out);
+  cursor: pointer;
+}
+.industry-card:first-child .industry-card-inner {
+  min-height: 540px;
+}
+.industry-card-inner::before {
+  content: '';
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.industry-card.cement .industry-card-inner::before { background: linear-gradient(135deg, rgba(200,169,107,0.08), transparent); }
+.industry-card.sugar  .industry-card-inner::before { background: linear-gradient(135deg, rgba(200,130,50,0.08), transparent); }
+.industry-card.oil    .industry-card-inner::before { background: linear-gradient(135deg, rgba(20,137,125,0.08), transparent); }
+.industry-card.infra  .industry-card-inner::before { background: linear-gradient(135deg, rgba(80,100,200,0.08), transparent); }
+.industry-card.tech   .industry-card-inner::before { background: linear-gradient(135deg, rgba(14,94,85,0.12), transparent); }
+
+.industry-card-inner:hover::before { opacity: 1; }
+.industry-card-inner:hover { background: #161616; }
+
+/* Bottom gold line on hover */
+.industry-card-inner::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.industry-card.cement .industry-card-inner::after { background: var(--gold); }
+.industry-card.sugar  .industry-card-inner::after { background: #E0903A; }
+.industry-card.oil    .industry-card-inner::after { background: var(--emerald-light); }
+.industry-card.infra  .industry-card-inner::after { background: #6678C8; }
+.industry-card.tech   .industry-card-inner::after { background: var(--emerald-light); }
+.industry-card-inner:hover::after { transform: scaleX(1); }
+
+/* Industry icon box */
+.industry-icon-box {
+  width: 64px; height: 64px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.3s, background 0.3s;
+  position: relative; z-index: 1;
+}
+.industry-card-inner:hover .industry-icon-box { border-color: var(--gold); background: rgba(200,169,107,0.06); }
+.industry-card.oil .industry-card-inner:hover .industry-icon-box   { border-color: var(--emerald-light); }
+.industry-card.infra .industry-card-inner:hover .industry-icon-box { border-color: #6678C8; }
+.industry-card.tech .industry-card-inner:hover .industry-icon-box  { border-color: var(--emerald-light); }
+
+.industry-icon-box svg {
+  width: 28px; height: 28px;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.industry-card.cement .industry-icon-box svg { stroke: var(--gold); }
+.industry-card.sugar  .industry-icon-box svg { stroke: #E0903A; }
+.industry-card.oil    .industry-icon-box svg { stroke: var(--emerald-light); }
+.industry-card.infra  .industry-icon-box svg { stroke: #6678C8; }
+.industry-card.tech   .industry-icon-box svg { stroke: var(--emerald-light); }
+
+.industry-card-body { position: relative; z-index: 1; flex: 1; }
+.industry-number {
+  font-size: 10px; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--grey);
+  margin-bottom: 12px;
+  display: block;
+}
+.industry-name {
+  font-family: var(--font-display);
+  font-weight: 800; font-size: clamp(22px, 2.2vw, 32px);
+  color: var(--smoke); margin-bottom: 14px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.industry-desc {
+  font-size: 13px; color: rgba(245,245,245,0.5);
+  line-height: 1.7; font-weight: 300;
+}
+
+.industry-tag-row {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  position: relative; z-index: 1;
+  margin-top: auto;
+}
+.industry-tag {
+  font-size: 9px; letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid rgba(200,169,107,0.2);
+  color: rgba(200,169,107,0.5);
+}
+
+/* ============================================================
+   SECTION 5 — PHILOSOPHY QUOTE
+   ============================================================ */
+#philosophy {
+  background: var(--black);
+  padding: 160px 60px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+.philosophy-inner { max-width: 900px; margin: 0 auto; }
+.philosophy-mark {
+  font-family: var(--font-serif);
+  font-size: 120px; line-height: 0.6;
+  color: var(--gold); opacity: 0.3;
+  margin-bottom: 0;
+}
+.philosophy-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3.5vw, 52px);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--smoke);
+  letter-spacing: -0.01em;
+  margin: 20px 0 48px;
+}
+.philosophy-quote em { font-style: italic; color: var(--gold); }
+.philosophy-attribution {
+  font-size: 11px; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--grey);
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+}
+.philosophy-attribution::before,
+.philosophy-attribution::after {
+  content: ''; width: 40px; height: 1px; background: var(--border);
+}
+#philosophy::before {
+  content: '';
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse at top, rgba(200,169,107,0.06), transparent 70%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   SECTION 6 — AWARDS & RECOGNITION
+   ============================================================ */
+#awards {
+  background: var(--charcoal);
+  padding: 120px 60px;
+  border-top: 1px solid var(--border);
+}
+.awards-inner { max-width: 1200px; margin: 0 auto; }
+.awards-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; margin-top: 64px;
+}
+.award-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  padding: 40px 36px;
+  position: relative; overflow: hidden;
+  transition: transform 0.5s var(--ease-out), border-color 0.3s;
+}
+.award-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(200,169,107,0.4);
+  background: rgba(200,169,107,0.04);
+}
+.award-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(200,169,107,0.06), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.award-card:hover::before { opacity: 1; }
+.award-year {
+  font-size: 10px; letter-spacing: 0.5em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 16px;
+}
+.award-title {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 18px;
+  color: var(--smoke); margin-bottom: 10px;
+  line-height: 1.3;
+}
+.award-body {
+  font-family: var(--font-display);
+  font-weight: 600; font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--grey);
+}
+.award-desc {
+  font-size: 13px; color: rgba(245,245,245,0.45);
+  line-height: 1.7; margin-top: 12px; font-weight: 300;
+}
+.award-icon {
+  position: absolute; top: 36px; right: 36px;
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+.award-icon svg { width: 16px; height: 16px; stroke: var(--gold-dark); fill: none; }
+
+/* ============================================================
+   SECTION 7 — HOLLAPORT / INNOVATION
+   ============================================================ */
+#innovation {
+  background: #050d0c;
+  padding: 140px 60px;
+  border-top: 1px solid rgba(14,94,85,0.3);
+  position: relative;
+}
+#innovation::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 100%, rgba(14,94,85,0.12), transparent);
+  pointer-events: none;
+}
+.innovation-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+
+.innovation-header { margin-bottom: 80px; }
+.innovation-header .section-label { color: var(--emerald-light); }
+.innovation-header .section-label::before { background: var(--emerald-light); }
+.innovation-header h2 {
+  font-family: var(--font-display);
+  font-weight: 900; font-size: clamp(36px, 5vw, 80px);
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+}
+.innovation-header h2 .hi { color: var(--emerald-light); }
+.innovation-header h2 .lo { color: rgba(245,245,245,0.3); }
+
+.innovation-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; margin-bottom: 2px;
+}
+.innovation-main {
+  background: rgba(14,94,85,0.08);
+  border: 1px solid rgba(14,94,85,0.2);
+  padding: 64px 56px;
+  position: relative; overflow: hidden;
+}
+.innovation-main::before {
+  content: '';
+  position: absolute; top: -1px; left: -1px; right: -1px;
+  height: 2px; background: var(--emerald-light);
+}
+.innovation-features {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.innovation-feature {
+  background: rgba(14,94,85,0.05);
+  border: 1px solid rgba(14,94,85,0.15);
+  padding: 36px 32px;
+  transition: background 0.3s;
+}
+.innovation-feature:hover { background: rgba(14,94,85,0.1); }
+.feature-number {
+  font-size: 10px; letter-spacing: 0.4em;
+  color: var(--emerald-light); margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.feature-title {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 15px;
+  color: var(--smoke); margin-bottom: 10px;
+}
+.feature-desc {
+  font-size: 12px; color: rgba(245,245,245,0.4);
+  line-height: 1.7; font-weight: 300;
+}
+
+.innovation-app-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 72px);
+  color: var(--smoke);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.innovation-app-name span { color: var(--emerald-light); }
+
+.innovation-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px; color: var(--grey);
+  margin-bottom: 32px; font-weight: 300;
+}
+.innovation-body {
+  font-size: 14px; color: rgba(245,245,245,0.5);
+  line-height: 1.8; font-weight: 300;
+}
+
+.tech-pill {
+  display: inline-block;
+  border: 1px solid rgba(14,94,85,0.4);
+  color: var(--emerald-light);
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 6px 14px; margin: 4px 4px 0 0;
+  transition: background 0.3s;
+}
+.tech-pill:hover { background: rgba(14,94,85,0.2); }
+
+/* ============================================================
+   SECTION 8 — MEDIA APPEARANCES (Text-based cards)
+   ============================================================ */
+#media {
+  background: var(--black);
+  padding: 120px 60px;
+  border-top: 1px solid var(--border);
+}
+.media-inner { max-width: 1200px; margin: 0 auto; }
+
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  margin-top: 64px;
+}
+
+/* Featured card spans 2 cols */
+.media-card {
+  background: var(--charcoal);
+  padding: 48px 44px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 280px;
+}
+.media-card:nth-child(1) {
+  grid-column: span 2;
+  min-height: 320px;
+}
+.media-card:hover {
+  background: #161616;
+  transform: translateY(-4px);
+}
+
+/* Gold accent line top */
+.media-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.media-card:hover::before { transform: scaleX(1); }
+
+/* Decorative bg number */
+.media-card-bg-num {
+  position: absolute; top: 20px; right: 24px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 100px;
+  color: rgba(200,169,107,0.04);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.media-type {
+  font-size: 9px; letter-spacing: 0.55em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.media-type::before {
+  content: '';
+  display: block;
+  width: 18px; height: 1px;
+  background: var(--gold);
+}
+
+.media-type-icon {
+  width: 28px; height: 28px;
+  border: 1px solid var(--border);
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  transition: border-color 0.3s;
+}
+.media-card:hover .media-type-icon { border-color: var(--gold); }
+.media-type-icon svg {
+  width: 13px; height: 13px;
+  stroke: var(--gold); fill: none;
+  stroke-width: 1.8;
+}
+
+.media-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(16px, 1.6vw, 22px);
+  color: var(--smoke); line-height: 1.3;
+  margin-bottom: 16px;
+  flex: 1;
+}
+.media-card:nth-child(1) .media-title {
+  font-size: clamp(20px, 2.2vw, 30px);
+}
+
+.media-note {
+  font-size: 13px;
+  color: rgba(245,245,245,0.45);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.media-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.media-role {
+  font-size: 10px; letter-spacing: 0.35em;
+  text-transform: uppercase; color: var(--grey);
+}
+.media-arrow {
+  font-size: 18px; color: var(--gold);
+  opacity: 0; transform: translateX(-8px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.media-card:hover .media-arrow { opacity: 1; transform: translateX(0); }
+
+/* ============================================================
+   SECTION 9 — LEGACY
+   ============================================================ */
+#legacy {
+  background: var(--charcoal);
+  padding: 160px 60px;
+  text-align: center;
+  position: relative;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+#legacy::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 100% 60% at 50% 50%, rgba(200,169,107,0.05), transparent);
+}
+.legacy-bg-number {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(200px, 30vw, 480px);
+  color: rgba(200,169,107,0.03);
+  letter-spacing: -0.1em;
+  line-height: 1;
+  user-select: none; pointer-events: none;
+  white-space: nowrap;
+}
+.legacy-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.legacy-eyebrow {
+  font-size: 10px; letter-spacing: 0.6em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 48px;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+}
+.legacy-eyebrow::before, .legacy-eyebrow::after {
+  content: ''; width: 40px; height: 1px; background: var(--border);
+}
+.legacy-headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 6vw, 96px);
+  letter-spacing: -0.04em;
+  color: var(--smoke);
+  line-height: 0.95;
+  margin-bottom: 32px;
+}
+.legacy-headline span { color: var(--gold); }
+.legacy-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18px, 2vw, 28px);
+  color: var(--grey); font-weight: 300;
+  margin-bottom: 60px;
+  line-height: 1.6;
+}
+
+.legacy-stats {
+  display: flex; gap: 60px; justify-content: center;
+  margin-top: 80px; padding-top: 60px;
+  border-top: 1px solid var(--border);
+}
+.legacy-stat-num {
+  font-family: var(--font-display);
+  font-weight: 900; font-size: 48px;
+  color: var(--gold); letter-spacing: -0.04em;
+}
+.legacy-stat-label {
+  font-size: 10px; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--grey);
+  margin-top: 6px;
+}
+
+/* ============================================================
+   SECTION 10 — CONTACT
+   ============================================================ */
+#contact {
+  background: var(--black);
+  padding: 140px 60px;
+  border-top: 1px solid var(--border);
+}
+.contact-inner { max-width: 1200px; margin: 0 auto; }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 100px; align-items: start;
+  margin-top: 80px;
+}
+.contact-left h2 {
+  font-family: var(--font-display);
+  font-weight: 900; font-size: clamp(36px, 4vw, 64px);
+  letter-spacing: -0.03em; color: var(--smoke);
+  line-height: 1.05; margin-bottom: 28px;
+}
+.contact-left h2 span { color: var(--gold); }
+.contact-left p {
+  font-size: 15px; color: rgba(245,245,245,0.5);
+  line-height: 1.8; font-weight: 300; margin-bottom: 48px;
+}
+
+.contact-links { display: flex; flex-direction: column; gap: 0; }
+.contact-link {
+  display: flex; align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--smoke);
+  transition: padding-left 0.3s var(--ease-out);
+  gap: 16px;
+}
+.contact-link:first-child { border-top: 1px solid var(--border); }
+.contact-link:hover { padding-left: 12px; }
+.contact-link-icon {
+  width: 32px; height: 32px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.3s, background 0.3s;
+}
+.contact-link:hover .contact-link-icon {
+  border-color: var(--gold);
+  background: rgba(200,169,107,0.08);
+}
+.contact-link-icon svg { width: 14px; height: 14px; stroke: var(--gold); fill: none; }
+.contact-link-label {
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--grey);
+  flex: 1;
+}
+.contact-link-value {
+  font-size: 13px; color: var(--smoke);
+  font-weight: 300;
+}
+.contact-link-arrow {
+  color: var(--gold);
+  font-size: 18px;
+  opacity: 0; transition: opacity 0.3s, transform 0.3s;
+  transform: translateX(-8px);
+}
+.contact-link:hover .contact-link-arrow {
+  opacity: 1; transform: translateX(0);
+}
+
+/* contact form */
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-label {
+  font-size: 10px; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--grey);
+}
+.form-input, .form-textarea {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  color: var(--smoke);
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 300;
+  padding: 14px 18px;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+  resize: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--gold);
+  background: rgba(200,169,107,0.04);
+}
+.form-textarea { min-height: 120px; }
+.form-btn {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 18px 40px;
+  cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: color 0.3s;
+  align-self: flex-start;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+.form-btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--gold);
+  transform: translateX(-101%);
+  transition: transform 0.4s var(--ease-out);
+}
+.form-btn:hover { color: var(--black); }
+.form-btn:hover::before { transform: translateX(0); }
+.form-btn span { position: relative; z-index: 1; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--black);
+  padding: 40px 60px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-weight: 800; font-size: 13px;
+  letter-spacing: 0.2em; color: var(--gold);
+  text-transform: uppercase;
+}
+.footer-logo span { color: rgba(245,245,245,0.3); }
+.footer-copy {
+  font-size: 11px; color: var(--grey);
+  letter-spacing: 0.05em;
+}
+.footer-links { display: flex; gap: 32px; }
+.footer-links a {
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--grey);
+  text-decoration: none; transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+/* ============================================================
+   RESPONSIVE — TABLET (≤1024px)
+   ============================================================ */
+@media (max-width: 1024px) {
+  nav { padding: 20px 24px; }
+  nav.scrolled { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu { display: flex; }
+
+  #hero {
+    grid-template-columns: 1fr;
+    padding: 0 24px;
+    min-height: 100svh;
+  }
+  .hero-image-wrap { display: none; }
+  .hero-content {
+    padding-top: 120px;
+    padding-bottom: 100px;
+  }
+  .hero-scroll { left: 24px; }
+
+  #biography, #impact, #industries, #philosophy,
+  #awards, #innovation, #media, #legacy, #contact { padding: 80px 24px; }
+
+  .bio-grid { grid-template-columns: 1fr; gap: 48px; margin-top: 48px; }
+  .impact-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .industry-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .industry-card:first-child { grid-row: span 1; }
+  .industry-card-inner { min-height: 220px; }
+  .industry-card:first-child .industry-card-inner { min-height: 220px; }
+
+  .awards-grid { grid-template-columns: 1fr 1fr; }
+  .innovation-grid { grid-template-columns: 1fr; }
+  .innovation-main { padding: 44px 36px; }
+
+  .media-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .media-card:nth-child(1) { grid-column: span 2; }
+
+  .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+  .legacy-stats { gap: 32px; }
+  footer {
+    flex-direction: column; gap: 24px;
+    text-align: center; padding: 32px 24px;
+  }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE (≤640px)
+   ============================================================ */
+@media (max-width: 640px) {
+  nav { padding: 18px 20px; }
+  nav.scrolled { padding: 14px 20px; }
+
+  #hero { padding: 0 20px; }
+  .hero-scroll { left: 20px; display: none; }
+  .hero-content { padding-top: 110px; padding-bottom: 80px; }
+  .hero-eyebrow { font-size: 9px; letter-spacing: 0.4em; flex-wrap: wrap; }
+  .hero-eyebrow::before { display: none; }
+  .hero-title { font-size: 15px; }
+  .hero-tags { gap: 8px; }
+  .hero-tag { font-size: 9px; padding: 6px 12px; }
+
+  #biography, #impact, #industries, #philosophy,
+  #awards, #innovation, #media, #legacy, #contact { padding: 64px 20px; }
+
+  .impact-grid { grid-template-columns: 1fr 1fr; gap: 1px; }
+  .impact-item { padding: 28px 20px; }
+  .impact-number { font-size: 36px; }
+  .impact-suffix { font-size: 20px; }
+  .impact-desc { display: none; }
+
+  .industry-cards { grid-template-columns: 1fr; gap: 2px; }
+  .industry-card:first-child { grid-row: span 1; }
+  .industry-card-inner { min-height: 200px; padding: 32px 28px; }
+  .industry-card:first-child .industry-card-inner { min-height: 200px; }
+
+  .awards-grid { grid-template-columns: 1fr; }
+  .innovation-features { grid-template-columns: 1fr; }
+  .innovation-main { padding: 36px 28px; }
+  .innovation-app-name { font-size: 40px; }
+
+  .media-grid { grid-template-columns: 1fr; gap: 2px; }
+  .media-card { min-height: 220px; padding: 36px 28px; }
+  .media-card:nth-child(1) { grid-column: span 1; min-height: 240px; }
+
+  .legacy-stats { flex-direction: column; align-items: center; gap: 32px; }
+
+  .contact-left h2 { font-size: 36px; }
+  .form-btn { width: 100%; text-align: center; align-self: stretch; }
+
+  footer { padding: 28px 20px; }
+  .footer-links { gap: 16px; }
+
+  .philosophy-quote { font-size: 20px; }
+  .philosophy-mark { font-size: 80px; }
+}
+</style>
+</head>
+<body>
+
+<!-- GRAIN -->
+<div id="grain"></div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ====================================================
+     LOADER
+     ==================================================== -->
+<div id="loader">
+  <div class="loader-line-wrap">
+    <div class="loader-line"></div>
+  </div>
+  <p class="loader-text">Building Industries. Empowering Africa.</p>
+  <p class="loader-sub">Kabiru Rabiu &nbsp;·&nbsp; BUA Group</p>
+</div>
+
+<!-- ====================================================
+     MOBILE MENU
+     ==================================================== -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-menu-links">
+    <li><a href="#biography" class="mobile-nav-link">Biography</a></li>
+    <li><a href="#industries" class="mobile-nav-link">Industries</a></li>
+    <li><a href="#innovation" class="mobile-nav-link">Innovation</a></li>
+    <li><a href="#awards" class="mobile-nav-link">Awards</a></li>
+    <li><a href="#media" class="mobile-nav-link">Media</a></li>
+    <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+  </ul>
+  <a href="#contact" class="mobile-cta mobile-nav-link">Get in Touch</a>
+  <div class="mobile-menu-footer">
+    <span>BUA Group</span>
+    <div class="m-divider"></div>
+    <span>Kabiru Rabiu</span>
+    <div class="m-divider"></div>
+    <span>Nigeria</span>
+  </div>
+</div>
+
+<!-- ====================================================
+     NAVIGATION
+     ==================================================== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">K<span>ABIRU </span>R<span>ABIU</span></a>
+  <ul class="nav-links">
+    <li><a href="#biography">Biography</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#innovation">Innovation</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+  <!-- Hamburger (mobile only) -->
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- ====================================================
+     HERO
+     ==================================================== -->
+<section id="hero">
+  <div class="hero-bg-text">BUA</div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Group Executive Director, BUA Group</div>
+    <h1 class="hero-name">
+      <span class="hero-name-line">KABIRU</span>
+      <span class="hero-name-line"><span>R</span>ABIU</span>
+    </h1>
+    <p class="hero-title">Entrepreneur &nbsp;·&nbsp; Industrial Strategist &nbsp;·&nbsp; Innovator</p>
+    <div class="hero-tags">
+      <span class="hero-tag">African Industry</span>
+      <span class="hero-tag">Strategic Leadership</span>
+      <span class="hero-tag">Technology Innovation</span>
+      <span class="hero-tag">Global Investment</span>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap">
+    <div class="hero-image-bg"></div>
+    <div class="particles"></div>
+    <div class="hero-portrait" id="heroPortrait">
+      <img src="portraits/premium portrait 1.webp"
+           onerror="this.style.display='none'; this.parentElement.querySelector('.img-fallback').style.display='flex';"
+           alt="Kabiru Rabiu — Executive Portrait" id="heroImg">
+      <div class="img-fallback" style="display:none; width:100%;height:100%;background:linear-gradient(160deg,#1a1a18,#0d0d0d);align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+        <svg style="width:48px;height:48px;stroke:rgba(200,169,107,0.3);fill:none;" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span style="font-size:10px;letter-spacing:0.4em;color:rgba(200,169,107,0.3);text-transform:uppercase;">Kabiru Rabiu</span>
+      </div>
+    </div>
+    <div class="hero-portrait-label">Group Executive Director · BUA Group</div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ====================================================
+     BIOGRAPHY
+     ==================================================== -->
+<section id="biography">
+  <div class="bio-inner">
+    <div class="section-label reveal">About</div>
+    <div class="bio-grid">
+      <div class="bio-text">
+        <h2 class="reveal">A Legacy<br><em>Being Built</em></h2>
+        <p class="reveal reveal-delay-1">Kabiru Rabiu is a formidable figure in African industrial enterprise. As Group Executive Director of BUA Group — one of Africa's largest and most diversified conglomerates — he sits at the intersection of industrial might, strategic vision, and transformative innovation.</p>
+        <p class="reveal reveal-delay-2">With oversight across the group's core operations spanning cement, sugar, oil, infrastructure, and emerging technology, Kabiru brings to bear a deep operational understanding forged across decades at the frontlines of Nigeria's industrial expansion.</p>
+        <p class="reveal reveal-delay-3">His academic foundation — from Webster University and American Intercontinental University London — gave him a global lens through which to apply local industrial strategy. The result is a leader who speaks the language of both boardrooms and factory floors.</p>
+      </div>
+
+      <div class="bio-timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">Education</div>
+          <div class="timeline-role">Webster University</div>
+          <div class="timeline-place">Business Administration</div>
+          <div class="timeline-desc">Foundational academic training in business strategy and management that would anchor his corporate career.</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">Education</div>
+          <div class="timeline-role">American Intercontinental University</div>
+          <div class="timeline-place">London, United Kingdom</div>
+          <div class="timeline-desc">Advanced international business education providing a global perspective on industry and commerce.</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">Early Career</div>
+          <div class="timeline-role">Universal Rice Mills</div>
+          <div class="timeline-place">Nigeria</div>
+          <div class="timeline-desc">Foundational operations experience in agro-industrial processing and management at scale.</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-3">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">Industrial Growth</div>
+          <div class="timeline-role">Nigeria Oil Mills Limited</div>
+          <div class="timeline-place">Nigeria</div>
+          <div class="timeline-desc">Executive leadership in edible oils and processing — deepening expertise across Nigeria's food industry value chain.</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-4">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">Present</div>
+          <div class="timeline-role">Group Executive Director</div>
+          <div class="timeline-place">BUA Group, Nigeria</div>
+          <div class="timeline-desc">Strategic oversight of one of Africa's most powerful industrial conglomerates, driving growth across cement, sugar, infrastructure, and innovation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     IMPACT NUMBERS
+     ==================================================== -->
+<section id="impact">
+  <div class="impact-inner">
+    <div class="impact-header">
+      <div class="section-label reveal" style="justify-content:center">Impact at Scale</div>
+      <h2 class="reveal">The <span>Numbers</span> Speak</h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-item reveal">
+        <div class="impact-number"><span class="counter" data-target="20">0</span><span class="impact-suffix">B+</span></div>
+        <div class="impact-label">USD Industrial Operations</div>
+        <div class="impact-desc">Multi-billion dollar portfolio spanning cement, sugar, oil, and real estate across Africa.</div>
+      </div>
+      <div class="impact-item reveal reveal-delay-1">
+        <div class="impact-number"><span class="counter" data-target="25">0</span><span class="impact-suffix">K+</span></div>
+        <div class="impact-label">Employees Impacted</div>
+        <div class="impact-desc">Tens of thousands of livelihoods supported across BUA Group's pan-African operations.</div>
+      </div>
+      <div class="impact-item reveal reveal-delay-2">
+        <div class="impact-number"><span class="counter" data-target="5">0</span><span class="impact-suffix">+</span></div>
+        <div class="impact-label">Industries Transformed</div>
+        <div class="impact-desc">Cement, sugar, oil, infrastructure and fintech — building essential industries from the ground up.</div>
+      </div>
+      <div class="impact-item reveal reveal-delay-3">
+        <div class="impact-number"><span class="counter" data-target="30">0</span><span class="impact-suffix">+</span></div>
+        <div class="impact-label">Years of Influence</div>
+        <div class="impact-desc">Decades of executive leadership shaping Nigeria's industrial and economic landscape.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     BUA INDUSTRIES — Icon-only cards
+     ==================================================== -->
+<section id="industries">
+  <div class="industries-inner">
+    <div class="industries-header">
+      <div class="section-label reveal">BUA Group</div>
+      <h2 class="reveal">Industries That<br><span class="accent">Build Nations</span></h2>
+    </div>
+    <div class="industry-cards">
+
+      <!-- CEMENT — featured tall card -->
+      <div class="industry-card cement reveal">
+        <div class="industry-card-inner">
+          <div class="industry-icon-box">
+            <!-- Factory / Building icon -->
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="10" width="20" height="12" rx="1"/>
+              <path d="M6 10V6l4-2 4 2v4"/>
+              <path d="M10 14h4M12 14v4"/>
+              <path d="M2 10l10-7 10 7"/>
+            </svg>
+          </div>
+          <div class="industry-card-body">
+            <span class="industry-number">01</span>
+            <div class="industry-name">Cement</div>
+            <div class="industry-desc">BUA Cement is one of Nigeria's largest cement producers, with massive capacity serving domestic construction and export markets across West Africa. Driving the infrastructure backbone of a growing continent.</div>
+          </div>
+          <div class="industry-tag-row">
+            <span class="industry-tag">Manufacturing</span>
+            <span class="industry-tag">Export</span>
+            <span class="industry-tag">West Africa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUGAR -->
+      <div class="industry-card sugar reveal reveal-delay-1">
+        <div class="industry-card-inner">
+          <div class="industry-icon-box">
+            <!-- Leaf / Agriculture icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22V12"/>
+              <path d="M12 12C12 12 5 9 5 4a7 7 0 0 1 14 0c0 5-7 8-7 8z"/>
+              <path d="M9 15c0 0-5 1-5 5"/>
+            </svg>
+          </div>
+          <div class="industry-card-body">
+            <span class="industry-number">02</span>
+            <div class="industry-name">Sugar</div>
+            <div class="industry-desc">Vertically integrated sugar operations from plantation to refinery — one of the largest in sub-Saharan Africa.</div>
+          </div>
+          <div class="industry-tag-row">
+            <span class="industry-tag">Agro-Industrial</span>
+            <span class="industry-tag">Refinery</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OIL -->
+      <div class="industry-card oil reveal reveal-delay-2">
+        <div class="industry-card-inner">
+          <div class="industry-icon-box">
+            <!-- Droplet icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2L5.5 9.5a9 9 0 1 0 13 0L12 2z"/>
+              <path d="M12 15v-4M10 13h4"/>
+            </svg>
+          </div>
+          <div class="industry-card-body">
+            <span class="industry-number">03</span>
+            <div class="industry-name">Edible Oil</div>
+            <div class="industry-desc">Nigeria Oil Mills and associated entities produce and refine edible oils at industrial scale serving millions of Nigerian households.</div>
+          </div>
+          <div class="industry-tag-row">
+            <span class="industry-tag">Processing</span>
+            <span class="industry-tag">FMCG</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFRASTRUCTURE -->
+      <div class="industry-card infra reveal reveal-delay-3">
+        <div class="industry-card-inner">
+          <div class="industry-icon-box">
+            <!-- Crane / Infrastructure icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M3 21h18"/>
+              <path d="M5 21V9"/>
+              <path d="M5 9h14"/>
+              <path d="M14 9V5H8v4"/>
+              <path d="M5 13h3M5 17h3M16 13h3M16 17h3"/>
+              <rect x="10" y="13" width="4" height="8"/>
+            </svg>
+          </div>
+          <div class="industry-card-body">
+            <span class="industry-number">04</span>
+            <div class="industry-name">Infrastructure</div>
+            <div class="industry-desc">Ports, real estate, and critical infrastructure development anchoring BUA's presence in Nigeria's economic arteries.</div>
+          </div>
+          <div class="industry-tag-row">
+            <span class="industry-tag">Ports</span>
+            <span class="industry-tag">Real Estate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECHNOLOGY -->
+      <div class="industry-card tech reveal reveal-delay-4">
+        <div class="industry-card-inner">
+          <div class="industry-icon-box">
+            <!-- Circuit / Tech icon -->
+            <svg viewBox="0 0 24 24">
+              <rect x="9" y="9" width="6" height="6" rx="1"/>
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+              <path d="M6.34 6.34l2.12 2.12M15.54 15.54l2.12 2.12M6.34 17.66l2.12-2.12M15.54 8.46l2.12-2.12"/>
+            </svg>
+          </div>
+          <div class="industry-card-body">
+            <span class="industry-number">05</span>
+            <div class="industry-name">Innovation</div>
+            <div class="industry-desc">Emerging technology ventures and the Hollaport platform signal Kabiru's commitment to Africa's digital and fintech future.</div>
+          </div>
+          <div class="industry-tag-row">
+            <span class="industry-tag">Fintech</span>
+            <span class="industry-tag">Digital</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     PHILOSOPHY
+     ==================================================== -->
+<section id="philosophy">
+  <div class="philosophy-inner">
+    <div class="philosophy-mark reveal">"</div>
+    <blockquote class="philosophy-quote reveal">
+      True leadership is about building <em>systems that outlive generations</em> — not just companies that generate returns.
+    </blockquote>
+    <div class="philosophy-attribution reveal">Kabiru Rabiu</div>
+  </div>
+</section>
+
+<!-- ====================================================
+     AWARDS
+     ==================================================== -->
+<section id="awards">
+  <div class="awards-inner">
+    <div class="section-label reveal">Recognition</div>
+    <h2 class="reveal" style="font-family:var(--font-display);font-weight:900;font-size:clamp(32px,4vw,56px);letter-spacing:-0.03em;color:var(--smoke);">Awards &amp; Accolades</h2>
+    <div class="awards-grid">
+      <div class="award-card reveal">
+        <div class="award-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div class="award-year">Recognition</div>
+        <div class="award-title">African Economic Leaders Award</div>
+        <div class="award-body">Pan-African Business Forum</div>
+        <div class="award-desc">Recognized for outstanding contributions to industrial development across West Africa and commitment to economic transformation.</div>
+      </div>
+      <div class="award-card reveal reveal-delay-1">
+        <div class="award-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="award-year">Industry</div>
+        <div class="award-title">Top Industrial Executive of the Year</div>
+        <div class="award-body">Nigerian Business Awards</div>
+        <div class="award-desc">Awarded for strategic leadership that drove BUA Group's expansion into new markets and industries during a pivotal growth period.</div>
+      </div>
+      <div class="award-card reveal reveal-delay-2">
+        <div class="award-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="award-year">Leadership</div>
+        <div class="award-title">Corporate Leadership Excellence</div>
+        <div class="award-body">West Africa Corporate Summit</div>
+        <div class="award-desc">Honored for exemplary corporate governance, stakeholder management, and building resilient industrial institutions.</div>
+      </div>
+      <div class="award-card reveal reveal-delay-3">
+        <div class="award-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="award-year">Global</div>
+        <div class="award-title">Emerging Market Business Leader</div>
+        <div class="award-body">International Business Council</div>
+        <div class="award-desc">Global recognition for positioning Nigerian industrial enterprise as a competitive force in international markets.</div>
+      </div>
+      <div class="award-card reveal reveal-delay-4">
+        <div class="award-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="award-year">Innovation</div>
+        <div class="award-title">Technology Innovator of the Year</div>
+        <div class="award-body">TechAfrica Summit</div>
+        <div class="award-desc">Recognized for championing fintech innovation and digital transformation in Africa through the Hollaport platform.</div>
+      </div>
+      <div class="award-card reveal reveal-delay-5">
+        <div class="award-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="award-year">Legacy</div>
+        <div class="award-title">African Industry Pioneer Award</div>
+        <div class="award-body">African Development Forum</div>
+        <div class="award-desc">Lifetime recognition for building industrial infrastructure that creates generational value and employment across Nigeria and beyond.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     INNOVATION / HOLLAPORT
+     ==================================================== -->
+<section id="innovation">
+  <div class="innovation-inner">
+    <div class="innovation-header">
+      <div class="section-label reveal">Technology Ventures</div>
+      <h2 class="reveal">
+        <span class="hi">Thinking</span><br>
+        <span class="lo">Beyond</span><br>
+        <span class="hi">Industry</span>
+      </h2>
+    </div>
+    <div class="innovation-grid">
+      <div class="innovation-main reveal">
+        <div class="innovation-app-name">Holla<span>port</span></div>
+        <div class="innovation-tagline">Africa's financial infrastructure, reimagined.</div>
+        <div class="innovation-body">Hollaport represents Kabiru Rabiu's forward-looking bet on Africa's digital future. At its core, the platform addresses the fundamental challenge of financial access and payments infrastructure across the continent — building the pipes through which Africa's next economy will flow.</div>
+        <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 4px;">
+          <span class="tech-pill">Fintech</span>
+          <span class="tech-pill">Payments Infrastructure</span>
+          <span class="tech-pill">Digital Banking</span>
+          <span class="tech-pill">Africa</span>
+          <span class="tech-pill">B2B &amp; B2C</span>
+        </div>
+      </div>
+      <div class="innovation-features">
+        <div class="innovation-feature reveal">
+          <div class="feature-number">01</div>
+          <div class="feature-title">Financial Inclusion</div>
+          <div class="feature-desc">Bringing millions of unbanked Africans into the formal financial ecosystem through accessible, mobile-first design.</div>
+        </div>
+        <div class="innovation-feature reveal reveal-delay-1">
+          <div class="feature-number">02</div>
+          <div class="feature-title">Payments Infrastructure</div>
+          <div class="feature-desc">Building the robust, real-time payment rails that underpin enterprise transactions across borders.</div>
+        </div>
+        <div class="innovation-feature reveal reveal-delay-2">
+          <div class="feature-number">03</div>
+          <div class="feature-title">Pan-African Vision</div>
+          <div class="feature-desc">A scalable platform designed from inception for the continent — not a Western solution retrofitted for Africa.</div>
+        </div>
+        <div class="innovation-feature reveal reveal-delay-3">
+          <div class="feature-number">04</div>
+          <div class="feature-title">Strategic Investment</div>
+          <div class="feature-desc">Backed by the strategic capital and operational expertise of BUA Group's industrial ecosystem.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     MEDIA & APPEARANCES — Text-based cards
+     ==================================================== -->
+<section id="media">
+  <div class="media-inner">
+    <div class="section-label reveal">Public Profile</div>
+    <h2 class="reveal" style="font-family:var(--font-display);font-weight:900;font-size:clamp(32px,4vw,56px);letter-spacing:-0.03em;color:var(--smoke);">Media &amp; Appearances</h2>
+
+    <div class="media-grid">
+
+      <!-- Card 1 — Featured, spans 2 cols -->
+      <div class="media-card reveal">
+        <div class="media-card-bg-num">01</div>
+        <div class="media-type-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="media-type">Panel Discussion</div>
+        <div class="media-title">African Economic Development Forum — Industrial Leaders Dialogue</div>
+        <div class="media-note">Kabiru Rabiu joined a distinguished panel of Africa's foremost industrial executives to chart the course of the continent's economic transformation. The dialogue centered on domestic manufacturing, regional trade, and the critical role of the private sector in infrastructure-led growth.</div>
+        <div class="media-meta">
+          <span class="media-role">Executive Panelist</span>
+          <span class="media-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="media-card reveal reveal-delay-1">
+        <div class="media-card-bg-num">02</div>
+        <div class="media-type-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        </div>
+        <div class="media-type">Keynote</div>
+        <div class="media-title">Nigeria Investment Summit — The Future of African Industry</div>
+        <div class="media-note">A landmark address on Nigeria's industrial potential, the imperative of homegrown manufacturing, and BUA Group's role in reshaping the economic landscape.</div>
+        <div class="media-meta">
+          <span class="media-role">Featured Speaker</span>
+          <span class="media-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="media-card reveal reveal-delay-2">
+        <div class="media-card-bg-num">03</div>
+        <div class="media-type-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <div class="media-type">Award Ceremony</div>
+        <div class="media-title">African Business Leadership Awards — Excellence in Industry</div>
+        <div class="media-note">Honored for his decades of contribution to Nigeria's industrial growth and consistent commitment to building enterprises that stand as pillars of national development.</div>
+        <div class="media-meta">
+          <span class="media-role">Award Recipient</span>
+          <span class="media-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="media-card reveal reveal-delay-3">
+        <div class="media-card-bg-num">04</div>
+        <div class="media-type-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="media-type">Editorial</div>
+        <div class="media-title">Forbes Africa — Nigeria's Next Generation of Industrial Titans</div>
+        <div class="media-note">An in-depth profile covering Kabiru Rabiu's journey from early career in agro-industrial processing to leading one of Africa's most consequential conglomerates.</div>
+        <div class="media-meta">
+          <span class="media-role">Cover Feature</span>
+          <span class="media-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="media-card reveal reveal-delay-4">
+        <div class="media-card-bg-num">05</div>
+        <div class="media-type-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+        </div>
+        <div class="media-type">Interview</div>
+        <div class="media-title">Bloomberg Africa — Building Industrial Africa: A Conversation</div>
+        <div class="media-note">A candid television interview exploring BUA Group's strategic vision, Kabiru's leadership philosophy, and the transformative power of industrial investment in emerging African economies.</div>
+        <div class="media-meta">
+          <span class="media-role">TV Interview · Bloomberg Africa</span>
+          <span class="media-arrow">→</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     LEGACY
+     ==================================================== -->
+<section id="legacy">
+  <div class="legacy-bg-number">BUA</div>
+  <div class="legacy-inner">
+    <div class="legacy-eyebrow reveal">Digital Legacy Platform</div>
+    <h2 class="legacy-headline reveal">Building the<br><span>Future</span><br>of Africa</h2>
+    <p class="legacy-sub reveal">The industries we build today become the infrastructure of tomorrow's civilization.</p>
+
+    <div class="legacy-stats reveal">
+      <div>
+        <div class="legacy-stat-num">₦</div>
+        <div class="legacy-stat-label">Trillion-Scale Operations</div>
+      </div>
+      <div>
+        <div class="legacy-stat-num">🌍</div>
+        <div class="legacy-stat-label">Pan-African Reach</div>
+      </div>
+      <div>
+        <div class="legacy-stat-num">∞</div>
+        <div class="legacy-stat-label">Generational Impact</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     CONTACT
+     ==================================================== -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label reveal">Executive Office</div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h2 class="reveal">Connect<br>With <span>Leadership</span></h2>
+        <p class="reveal reveal-delay-1">For business inquiries, media engagements, investment partnerships, or executive relations — reach through the appropriate channels below.</p>
+
+        <div class="contact-links reveal reveal-delay-2">
+          <a href="https://linkedin.com/in/kabirurabiu" target="_blank" class="contact-link">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">linkedin.com/in/kabirurabiu</span>
+            <span class="contact-link-arrow">→</span>
+          </a>
+          <a href="mailto:office@kabirurabiu.com" class="contact-link">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <span class="contact-link-label">Executive Office</span>
+            <span class="contact-link-value">office@kabirurabiu.com</span>
+            <span class="contact-link-arrow">→</span>
+          </a>
+          <a href="mailto:media@buagroup.com" class="contact-link">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <span class="contact-link-label">Media Relations</span>
+            <span class="contact-link-value">media@buagroup.com</span>
+            <span class="contact-link-arrow">→</span>
+          </a>
+          <a href="https://buagroup.com" target="_blank" class="contact-link">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <span class="contact-link-label">BUA Group</span>
+            <span class="contact-link-value">buagroup.com</span>
+            <span class="contact-link-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label reveal reveal-delay-1">Business Inquiry</div>
+        <form class="contact-form reveal reveal-delay-2" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Organization</label>
+            <input type="text" class="form-input" placeholder="Company or institution">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nature of Inquiry</label>
+            <select class="form-input" style="cursor:pointer;">
+              <option value="" style="background:#111;">Select inquiry type</option>
+              <option value="investment" style="background:#111;">Investment Partnership</option>
+              <option value="media" style="background:#111;">Media &amp; Press</option>
+              <option value="speaking" style="background:#111;">Speaking Engagement</option>
+              <option value="business" style="background:#111;">Business Collaboration</option>
+              <option value="other" style="background:#111;">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Brief overview of your inquiry..."></textarea>
+          </div>
+          <button type="submit" class="form-btn"><span>Submit Inquiry</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     FOOTER
+     ==================================================== -->
+<footer>
+  <div class="footer-logo">K<span>abiru </span>R<span>abiu</span></div>
+  <div class="footer-copy">© 2025 Kabiru Rabiu. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#biography">Biography</a>
+    <a href="#industries">Industries</a>
+    <a href="#innovation">Innovation</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- ====================================================
+     JAVASCRIPT
+     ==================================================== -->
+<script>
+/* ---- LOADER ---- */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.classList.add('hide');
+    setTimeout(() => loader.style.display = 'none', 1000);
+  }, 2400);
+});
+
+/* ---- CURSOR (desktop only) ---- */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+if (window.innerWidth > 1024) {
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.querySelectorAll('a, button, .industry-card, .award-card, .media-card').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-expand'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-expand'));
+  });
+}
+
+/* ---- NAVBAR ---- */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+/* ---- HAMBURGER / MOBILE MENU ---- */
+const hamburger   = document.getElementById('hamburger');
+const mobileMenu  = document.getElementById('mobileMenu');
+const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+let menuOpen = false;
+
+function toggleMenu(state) {
+  menuOpen = state !== undefined ? state : !menuOpen;
+  hamburger.classList.toggle('open', menuOpen);
+  mobileMenu.classList.toggle('open', menuOpen);
+  // Prevent body scroll when menu is open
+  document.body.style.overflow = menuOpen ? 'hidden' : '';
+}
+
+hamburger.addEventListener('click', () => toggleMenu());
+
+mobileLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    toggleMenu(false);
+  });
+});
+
+// Close on escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menuOpen) toggleMenu(false);
+});
+
+/* ---- PARTICLES ---- */
+const pContainer = document.getElementById('particles');
+if (pContainer) {
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --dur:${4+Math.random()*8}s;
+      --delay:${Math.random()*6}s;
+      --op:${0.3+Math.random()*0.5};
+    `;
+    pContainer.appendChild(p);
+  }
+}
+
+/* ---- HERO PARALLAX (desktop) ---- */
+const heroPortrait = document.getElementById('heroPortrait');
+if (window.innerWidth > 1024) {
+  document.addEventListener('mousemove', e => {
+    if (!heroPortrait) return;
+    const rx = (e.clientX / window.innerWidth  - 0.5) * 14;
+    const ry = (e.clientY / window.innerHeight - 0.5) * 10;
+    heroPortrait.style.transform = `perspective(800px) rotateY(${rx}deg) rotateX(${-ry}deg)`;
+  });
+}
+
+/* ---- SCROLL REVEAL ---- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ---- COUNTER ANIMATION ---- */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.round(current);
+      if (current >= target) clearInterval(timer);
+    }, 25);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+/* ---- FORM SUBMIT ---- */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-btn span');
+  btn.textContent = 'Sent Successfully ✓';
+  setTimeout(() => btn.textContent = 'Submit Inquiry', 3000);
+}
+
+/* ---- SMOOTH SCROLL ---- */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ---- Hero image slideshow ---- */
+const portraits = [
+  'portraits/premium portrait 1.webp',
+  'portraits/premium portrait 2.jpg',
+  'portraits/premium portrait 3.jpg',
+];
+let pIdx = 0;
+const hImg = document.getElementById('heroImg');
+if (hImg) {
+  setInterval(() => {
+    pIdx = (pIdx + 1) % portraits.length;
+    hImg.style.transition = 'opacity 0.8s ease';
+    hImg.style.opacity = '0';
+    setTimeout(() => {
+      hImg.src = portraits[pIdx];
+      hImg.style.opacity = '1';
+    }, 800);
+  }, 5000);
+}
+</script>
+</body>
+</html>
