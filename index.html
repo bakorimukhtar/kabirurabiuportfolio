@@ -1430,12 +1430,35 @@ footer {
   #hero {
     grid-template-columns: 1fr;
     padding: 0 24px;
+    height: auto;
     min-height: 100svh;
   }
-  .hero-image-wrap { display: none; }
+  .hero-image-wrap {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 20px 0 80px;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-portrait {
+    display: block;
+    width: 290px;
+    max-width: 90vw;
+    aspect-ratio: 3/4;
+    flex-shrink: 0;
+    animation: portraitReveal 1.2s var(--ease-out) 2.4s forwards;
+  }
+  .hero-portrait-label {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-top: 24px;
+    text-align: center;
+  }
   .hero-content {
-    padding-top: 120px;
-    padding-bottom: 100px;
+    padding-top: 140px;
+    padding-bottom: 20px;
   }
   .hero-scroll { left: 24px; }
 
@@ -1479,9 +1502,9 @@ footer {
   nav { padding: 18px 20px; }
   nav.scrolled { padding: 14px 20px; }
 
-  #hero { padding: 0 20px; }
+  #hero { padding: 0 20px; height: auto; }
   .hero-scroll { left: 20px; display: none; }
-  .hero-content { padding-top: 110px; padding-bottom: 80px; }
+  .hero-content { padding-top: 110px; padding-bottom: 10px; }
   .hero-eyebrow { font-size: 9px; letter-spacing: 0.4em; flex-wrap: wrap; }
   .hero-eyebrow::before { display: none; }
   .hero-title { font-size: 15px; }
